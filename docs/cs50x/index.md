@@ -1,17 +1,17 @@
 # CS50x
 
-哈佛 [CS50x](https://cs50.harvard.edu/x/) 计算机科学导论自学笔记，按主题整理工具链、底层机制和常见问题；完整作业代码放在 [csfive/CS50x](https://github.com/csfive/CS50x) 仓库。
+哈佛 [CS50x](https://cs50.harvard.edu/x/) 自学笔记，作业代码放在 [csfive/CS50x](https://github.com/csfive/CS50x) 仓库。
 
 ## C
 
-[怎么搭建本地运行环境](/cs50x/setup '脱离云端 cs50.dev，在 macOS 本地配齐编译、风格检查、离线评测和提交环境。')
+[怎么搭建本地运行环境](/cs50x/setup 'macOS 配置 clang、libcs50、style50 与离线 check50')
 
-[怎么写 Makefile](/cs50x/makefile '对照 cs50.dev 的默认编译配置，用根目录的一份 Makefile 把编译、运行、检查和提交串起来。')
+[怎么写 Makefile](/cs50x/makefile '用一份根目录 Makefile 串起编译、运行、检查和提交')
 
-[C 语言怎么运行的](/cs50x/c '从一份 .c 源码到终端里能跑的可执行文件，要经过预处理、编译、汇编和链接四个阶段。')
+[C 语言怎么运行的](/cs50x/c '从 .c 源码到可执行文件经历的预处理、编译、汇编和链接')
 
-[溢出、截断和浮点误差](/cs50x/numbers '计算机给数字分配的字节数有限，所以会出现整数溢出、除法截断和浮点误差。')
+[溢出、截断和浮点误差](/cs50x/numbers '固定字节数为什么会造成数值变负、丢小数和精度偏差')
 
-[怎么用 GDB 调试](/cs50x/gdb '代码能编译但结果不对时，不用满屏塞 printf，用 GDB 打断点、单步执行就能直接看清变量的变化。')
+[怎么用 GDB 调试](/cs50x/gdb '用断点、单步和查看变量排查 bug，附 macOS LLDB 对照')
 
-[怎么理解递归](/cs50x/recursion '递归就是函数在内部调用自己，理解每次调用都在栈上保留独立的变量和暂停位置，就能看懂从简单打印到分支搜索的执行过程。')
+[怎么理解递归](/cs50x/recursion '借助调用栈看懂函数自调用、逐层返回与分支搜索')
