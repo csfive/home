@@ -26,10 +26,11 @@ export const sidebar: DefaultTheme.SidebarMulti = {
       items: [
         { text: '怎么搭建本地运行环境', link: '/cs50x/setup' },
         { text: '怎么写 Makefile', link: '/cs50x/makefile' },
-        { text: 'C 语言怎么运行的', link: '/cs50x/c' },
+        { text: 'C 语言是怎么运行的', link: '/cs50x/c' },
         { text: '溢出、截断和浮点误差', link: '/cs50x/numbers' },
         { text: '怎么用 GDB 调试', link: '/cs50x/gdb' },
         { text: '怎么理解递归', link: '/cs50x/recursion' },
+        { text: '怎么理解指针', link: '/cs50x/pointers' },
       ],
     },
   ],

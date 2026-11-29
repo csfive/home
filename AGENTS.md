@@ -40,7 +40,7 @@ bun run check    # format:check + build
   - 本站已开启 VitePress 内置 `markdown.math`（`markdown-it-mathjax3`），幂次、公式与复杂度可直接使用 LaTeX `$...$` / `$$...$$` 书写。
 - **索引卡片与文章标题**：
   - 课程 `index.md` 的卡片描述独立写成 18～25 字的极短内容提示（末尾不带句号，不重复标题词），不再与文章首句强行绑定；文章首句按正文节奏自然展开。
-  - 侧边栏与 H1 标题保持轻松口语化的日常表达（如「怎么……」「……怎么运行的」），不刻意写成严肃的教科书标题。
+  - 侧边栏与 H1 标题保持轻松口语化的日常表达（如「怎么……」「……是怎么运行的」），不刻意写成严肃的教科书标题。
 - **列表与行内排版**：
   - `- ` 无序列表每项尽量收成一句话，且**末尾不带标点**（不加句号、分号）。
   - 正文中的 Markdown 链接左右留空格（紧邻中文全角标点或单元格边界除外）；GitHub 链接已由样式自动带前置图标。
@@ -49,4 +49,4 @@ bun run check    # format:check + build
 ## 当前进度锚点
 
 - **CS50x**：跳过 Week 0，Week 1（C，6 题：`world`、`me`、`mario-less`、`mario-more`、`cash`、`credit`）、Week 2（Arrays，4 题：`scrabble`、`readability`、`caesar`、`substitution`）与 Week 3（Algorithms，4 题：`sort`、`plurality`、`runoff`、`tideman`）均已完成并 `submit50` 提交，已推送至 `origin/main` `cb59db6`（课前底稿在 `CS50x/notes/week1-c.md`、`week2-arrays.md`、`week3-algorithms.md`；已配齐 `Makefile` 传参与 VS Code `CodeLLDB` 调试），待进入 Week 4（Memory）。
-- **csfive-home**：`CS50x / C` 下已发布 `index.md`、`setup.md`、`makefile.md`、`c.md`、`numbers.md`、`gdb.md`、`recursion.md`，后续进入 Week 4（Memory）后再按需沉淀新主题；**待办提醒**：学完 CS50x 的 C 章节（Week 5 结束）后，提醒补一篇现代 C 写法（C23 与课上写法的对比）。
+- **csfive-home**：`CS50x / C` 下已发布 `index.md`、`setup.md`、`makefile.md`、`c.md`、`numbers.md`、`gdb.md`、`recursion.md`、`pointers.md`，后续进入 Week 4（Memory）与 Week 5（Data Structures）后再按需沉淀新主题；**待办提醒**：学完 CS50x 的 C 章节（Week 5 结束）后，提醒补一篇现代 C 写法（C23 与课上写法的对比）。
