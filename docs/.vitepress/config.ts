@@ -6,6 +6,8 @@ import { mermaid } from './plugins/mermaid.ts'
 import { svgDiagram } from './plugins/svg-diagram.ts'
 import { sidebar } from './sidebar.ts'
 
+const configuredMd = new WeakSet<object>()
+
 export default defineConfig({
   lang: 'zh-CN',
   title: 'CS Five',
@@ -24,6 +26,9 @@ export default defineConfig({
     math: true,
     theme: { light: 'github-light', dark: 'github-dark' },
     config(md) {
+      if (configuredMd.has(md)) return
+      configuredMd.add(md)
+
       md.use(mermaid)
       md.use(svgDiagram)
       md.use(linkCard)
