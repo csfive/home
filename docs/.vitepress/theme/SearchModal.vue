@@ -216,7 +216,7 @@ onBeforeUnmount(() => {
       />
 
       <div
-        class="relative z-10 flex max-h-[420px] min-h-0 w-full max-w-xl flex-col rounded-2xl border border-border bg-popover text-popover-foreground shadow-lg/5 not-dark:bg-clip-padding before:pointer-events-none before:absolute before:inset-0 before:rounded-[calc(var(--radius-2xl)-1px)] before:bg-muted/72 before:shadow-[0_1px_--theme(--color-black/4%)] dark:before:shadow-[0_-1px_--theme(--color-white/6%)]"
+        class="relative z-10 flex max-h-105 min-h-0 w-full max-w-xl flex-col rounded-2xl border border-border bg-popover text-popover-foreground shadow-lg/5 not-dark:bg-clip-padding before:pointer-events-none before:absolute before:inset-0 before:rounded-[calc(var(--radius-2xl)-1px)] before:bg-muted/72 before:shadow-[0_1px_--theme(--color-black/4%)] dark:before:shadow-[0_-1px_--theme(--color-white/6%)]"
       >
         <div
           class="relative z-1 -m-px flex min-h-0 flex-1 flex-col rounded-t-2xl rounded-b-xl border border-border bg-card dark:bg-background"

@@ -42,7 +42,7 @@ const showFooter = computed(() => {
 
     <main class="flex flex-1 flex-col">
       <div
-        class="container min-h-min flex-1 items-start px-0 lg:px-0 [--sidebar-width:220px] [--top-spacing:0] lg:grid lg:grid-cols-[var(--sidebar-width)_minmax(0,1fr)] lg:[--sidebar-width:240px] lg:[--top-spacing:calc(var(--spacing)*4)]"
+        class="container min-h-min flex-1 items-start px-0 lg:px-0 [--sidebar-width:220px] [--top-spacing:0] lg:grid lg:grid-cols-[var(--sidebar-width)_minmax(0,1fr)] lg:[--sidebar-width:240px] lg:[--top-spacing:--spacing(4)]"
       >
         <DocsSidebar />
 
@@ -62,7 +62,7 @@ const showFooter = computed(() => {
                 ]"
               >
                 <div class="flex-1 px-5 py-7 sm:px-7 sm:py-8 lg:px-10 lg:py-9">
-                  <div class="mx-auto w-full max-w-[45rem]">
+                  <div class="mx-auto w-full max-w-180">
                     <div v-if="page.isNotFound" class="flex flex-col items-start gap-3 py-12">
                       <p class="text-xs font-medium text-muted-foreground">404</p>
                       <h1 class="text-3xl font-bold text-foreground">
@@ -95,7 +95,7 @@ const showFooter = computed(() => {
                 class="relative z-1 px-5 py-5 sm:px-7 lg:rounded-b-2xl lg:px-10"
               >
                 <nav
-                  class="mx-auto grid w-full max-w-[45rem] grid-cols-1 gap-2 sm:grid-cols-2 sm:gap-8"
+                  class="mx-auto grid w-full max-w-180 grid-cols-1 gap-2 sm:grid-cols-2 sm:gap-8"
                   aria-label="页面切换"
                 >
                   <a
