@@ -12,7 +12,7 @@ export const sidebar: DefaultTheme.SidebarMulti = {
         { text: 'CS50x · 计算机科学导论', link: '/cs50x/' },
         { text: 'Missing Semester · 缺失的一课', link: '/missing-semester/' },
         { text: 'CS50P · Python 编程导论', link: '/cs50p/' },
-        { text: 'CS50G · 游戏开发导论', link: '/cs50g/' },
+        { text: 'CS50 2D · 2D 游戏开发导论', link: '/cs50-2d/' },
       ],
     },
   ],
@@ -46,10 +46,10 @@ export const sidebar: DefaultTheme.SidebarMulti = {
       items: [{ text: '索引', link: '/cs50p/' }],
     },
   ],
-  '/cs50g/': [
+  '/cs50-2d/': [
     {
-      text: 'CS50G',
-      items: [{ text: '索引', link: '/cs50g/' }],
+      text: 'CS50 2D',
+      items: [{ text: '索引', link: '/cs50-2d/' }],
     },
   ],
 }

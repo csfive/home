@@ -86,9 +86,9 @@ export default defineConfig({
             activeMatch: '^/cs50p(/|$)',
           },
           {
-            text: 'CS50G · 游戏开发导论',
-            link: '/cs50g/',
-            activeMatch: '^/cs50g(/|$)',
+            text: 'CS50 2D · 2D 游戏开发导论',
+            link: '/cs50-2d/',
+            activeMatch: '^/cs50-2d(/|$)',
           },
         ],
       },
