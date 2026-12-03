@@ -125,14 +125,14 @@ clean:
 
 第一周就有 6 个题目目录，每个目录各放一份 `Makefile` 既重复又难同步。干脆只在仓库根目录放一份，把编译、运行、`style50`、`check50`、`submit50` 和清理全收进来，日常只用敲这几条命令：
 
-| 命令                | 作用                                                                 |
-| ------------------- | -------------------------------------------------------------------- |
-| `make r me`         | 编译并运行 `01-c/me/hello.c`                                         |
-| `make r caesar 13`  | 编译并传参运行 `02-arrays/caesar/caesar.c`（特殊参数用 `ARGS="-1"`） |
-| `make s mario-less` | 对 `01-c/mario-less/mario.c` 运行 `style50`                          |
-| `make c mario-less` | 离线运行 `check50` 评测 `mario/less`（加 `UPDATE=1` 联网更新）       |
-| `make sub credit`   | 提交 `01-c/credit/credit.c` 到 CS50                                  |
-| `make clean`        | 清理所有 `.c` 对应的可执行文件和 `.dSYM` 目录                        |
+| 命令                | 作用                                                                             |
+| ------------------- | -------------------------------------------------------------------------------- |
+| `make r me`         | 编译并运行 `01-c/me/hello.c`                                                     |
+| `make r caesar 13`  | 编译并传参运行 `02-arrays/caesar/caesar.c`（特殊参数用 `ARGS="-1"`）             |
+| `make s mario-less` | 对 `01-c/mario-less/mario.c` 运行 `style50`                                      |
+| `make c mario-less` | 离线运行 `check50` 评测 `mario/less`（`UPDATE=1` 刷新用例，`REMOTE=1` 云端运行） |
+| `make sub credit`   | 提交 `01-c/credit/credit.c` 到 CS50                                              |
+| `make clean`        | 清理所有 `.c` 对应的可执行文件和 `.dSYM` 目录                                    |
 
 ### 环境注入与编译参数
 
@@ -185,14 +185,14 @@ BIN        := $(basename $(SRC))
 BASE_NAME  := $(notdir $(patsubst %/,%,$(NAME)))
 AUTO_SLUG  := $(subst -less,/less,$(subst -more,/more,$(BASE_NAME)))
 SLUG       := $(if $(S),$(S),$(AUTO_SLUG))
-CHECK_MODE = $(if $(UPDATE),--local,--offline)
+CHECK_MODE = $(if $(REMOTE),,$(if $(UPDATE),--local,--offline))
 ```
 
 - `DIR`：用 `wildcard` 从当前目录或 `0*-*/` 下定位题目路径，比如 `mario-less` 会匹配到 `01-c/mario-less`
 - `SRC` 与 `BIN`：抓取该目录下的 `.c` 文件（目录叫 `me`、源码叫 `hello.c` 也能匹配），再用 `basename` 去掉 `.c` 当可执行文件路径
 - `BASE_NAME` 与 `AUTO_SLUG`：`patsubst` 去尾斜杠、`notdir` 取目录名后，把 `-less` 和 `-more` 替换成 `/less` 与 `/more` 得到 `mario/less`
 - `SLUG`：默认用 `AUTO_SLUG`，遇到目录名和题库不一致的情况可以传 `S=...` 覆盖
-- `CHECK_MODE`：默认走 `--offline` 离线秒测，传 `UPDATE=1` 时切回 `--local` 刷新本地用例缓存
+- `CHECK_MODE`：默认走 `--offline` 离线秒测，传 `UPDATE=1` 时切到 `--local` 刷新本地用例，遇到需要 `valgrind` 的题目传 `REMOTE=1` 留空参数直接上传云端评测（Apple Silicon macOS 上没有 `valgrind`）
 
 ### 动作目标与清理
 
