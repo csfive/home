@@ -48,5 +48,5 @@ bun run check    # format:check + build
 
 ## 当前进度锚点
 
-- **CS50x**：跳过 Week 0，Week 1–5（C，20 题）、Week 6（Python，7 题）与 Week 7（SQL，3 题：`songs`、`movies`、`fiftyville`）均已完成并 `submit50` 提交，已推送至 `origin/main` `749b415`（课前底稿在 `CS50x/notes/week1-c.md` ~ `week7-sql.md`；已配齐 `Makefile` C/Python/SQL 三模及 `6/` 简写、`REMOTE=1` 云端 `valgrind`、`uv` `.venv` Python 3.15.2 + `ruff`、`sqlite3` 与 `.gitignore` `*.db` 忽略），待进入 Week 8（HTML, CSS, JavaScript）。
-- **csfive-home**：`CS50x / C` 下已发布 `index.md`、`setup.md`、`makefile.md`、`c.md`、`gdb.md`、`recursion.md`、`pointers.md`、`tips.md`，C 语言阶段已全部沉淀收官，待整理 Week 6–7 笔记并进入 Week 8（HTML, CSS, JavaScript）。
+- **CS50x**：跳过 Week 0，Week 1–5（C，20 题）、Week 6（Python，7 题）、Week 7（SQL，3 题）与 Week 8（HTML/CSS/JS，2 题：`trivia`、`homepage`）均已完成并 `submit50` 提交，已推送至 `origin/main` `d09cfcb`（课前底稿在 `CS50x/notes/week1-c.md` ~ `week7-sql.md`；`Makefile` 已覆盖 C / Python / SQL / 静态网页四模），待进入 Week 9（Flask）。
+- **csfive-home**：`CS50x / C` 下已发布 `index.md`、`setup.md`、`makefile.md`、`c.md`、`gdb.md`、`recursion.md`、`pointers.md`、`tips.md`，C 语言阶段已全部沉淀收官，待整理 Week 6–8 笔记并进入 Week 9（Flask）。
