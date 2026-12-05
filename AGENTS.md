@@ -48,5 +48,5 @@ bun run check    # format:check + build
 
 ## 当前进度锚点
 
-- **CS50x**：跳过 Week 0，Week 1（C，6 题：`world`、`me`、`mario-less`、`mario-more`、`cash`、`credit`）、Week 2（Arrays，4 题：`scrabble`、`readability`、`caesar`、`substitution`）、Week 3（Algorithms，4 题：`sort`、`plurality`、`runoff`、`tideman`）、Week 4（Memory，4 题：`volume`、`filter-less`、`filter-more`、`recover`）与 Week 5（Data Structures，2 题：`inheritance`、`speller`）均已完成并 `submit50` 提交，已推送至 `origin/main` `09cdec1`（课前底稿在 `CS50x/notes/week1-c.md` ~ `week5-data-structures.md`；已配齐 `Makefile` `REMOTE=1` 云端 `valgrind` 与 VS Code `CodeLLDB` 调试），CS50x 的 C 语言章节已全部完成，待进入 Week 6（Python）。
-- **csfive-home**：`CS50x / C` 下已发布 `index.md`、`setup.md`、`makefile.md`、`c.md`、`gdb.md`、`recursion.md`、`pointers.md`、`tips.md`，C 语言阶段已全部沉淀收官，待进入 Week 6（Python）。
+- **CS50x**：跳过 Week 0，Week 1–5（C 语言阶段共 20 题）与 Week 6（Python，7 题：`hello`、`mario-less`、`mario-more`、`cash`、`credit`、`readability`、`dna`）均已完成并 `submit50` 提交，已推送至 `origin/main` `38aef93`（课前底稿在 `CS50x/notes/week1-c.md` ~ `week6-python.md`；已配齐 `Makefile` C/Python 双模及 `6/` 简写、`REMOTE=1` 云端 `valgrind`、`uv` `.venv` Python 3.15.2 + `ruff` 与 VS Code 调试），待进入 Week 7（SQL）。
+- **csfive-home**：`CS50x / C` 下已发布 `index.md`、`setup.md`、`makefile.md`、`c.md`、`gdb.md`、`recursion.md`、`pointers.md`、`tips.md`，C 语言阶段已全部沉淀收官，待整理 Week 6（Python）并进入 Week 7（SQL）。
