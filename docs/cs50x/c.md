@@ -89,7 +89,7 @@ clang hello.c -o hello
 - `-o hello`：指定生成的可执行文件名，不写时会默认生成 `a.out`
 - `./hello`：运行当前目录下的 `hello` 程序（`./` 告诉终端去当前目录找，而不是去系统命令路径里找）
 
-如果代码里引入了 `<cs50.h>` 并调用了 `get_string`，还需要额外加 `-lcs50` 告诉编译器去链接 CS50 库；平时敲的 `make` 本质上就是自动帮你拼好这一串 `clang` 参数（细节见 [怎么写 Makefile](/cs50x/makefile)）。
+如果代码里引入了 `<cs50.h>` 并调用了 `get_string`，还需要额外加 `-lcs50` 告诉编译器去链接 CS50 库；平时敲 `make` 就是自动拼好这串 `clang` 参数，具体做法见 [怎么写 Makefile](/cs50x/makefile) 。
 
 ## 编译四阶段
 

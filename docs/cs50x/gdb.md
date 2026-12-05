@@ -111,7 +111,7 @@ gdb --args ./caesar 13
 
 ## 常用命令
 
-入门阶段记住这 9 条命令就够应付绝大多数逻辑 bug：
+平时调试主要用到下面几条命令：
 
 | 命令          | 全称       | 作用                                      |
 | ------------- | ---------- | ----------------------------------------- |
@@ -129,7 +129,7 @@ gdb --args ./caesar 13
 
 ## `debug50` 与 `lldb`
 
-在 `cs50.dev` 里常用的 `debug50 ./buggy`，本质上只是把 GDB 套进了 VS Code 图形界面：点行号打红点对应 `b`，Step Over 对应 `n`，Step Into 对应 `s`，Continue 对应 `c`。
+在 `cs50.dev` 里常用的 `debug50 ./buggy` 只是把 GDB 接进了 VS Code 图形界面：点行号打红点对应 `b`，Step Over 对应 `n`，Step Into 对应 `s`，Continue 对应 `c`。
 
 回到 macOS，Apple Silicon 上没有原生 `gdb`，系统自带的是 `lldb`。启动方式稍微换一下，进去之后短命令完全通用：
 

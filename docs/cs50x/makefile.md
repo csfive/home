@@ -85,7 +85,7 @@ clang -fsanitize=signed-integer-overflow -fsanitize=undefined -fsanitize=address
 
 ## 单目录 `Makefile`
 
-每次敲这么长一串 `clang` 显然不现实。如果在单道题目的目录里放一份最简 `Makefile`，以后进目录敲一句 `make` 就够了：
+在题目目录里放一份最简 `Makefile`，进目录敲 `make` 就能编译：
 
 ```makefile [01-c/me/Makefile]
 CC     := clang
@@ -101,16 +101,14 @@ clean:
 	rm -f hello
 ```
 
-写法上只记住四个要点即可：
-
 - `hello: hello.c`：左边是目标、右边是依赖，只有可执行文件不存在或源码有更新时才重新编译
-- `$@` 和 `$<`：自动变量，分别展开成当前目标名 `hello` 与第一个依赖 `hello.c`
-- **命令行必须用 Tab 缩进**：写空格会直接触发 `missing separator`
+- `$@` 和 `$<`：分别展开成当前目标名 `hello` 与第一个依赖 `hello.c`
+- **命令行必须用 Tab 缩进**：写空格会触发 `missing separator`
 - `.PHONY: clean`：声明伪目标，防止目录里恰巧有同名文件时跳过清理命令
 
 ## 根目录统一 `Makefile`
 
-题目多起来以后，往几十个子目录里逐个复制 `Makefile` 既麻烦又难同步。更省心的做法是在仓库根目录维护唯一一份 [`Makefile`](https://github.com/csfive/CS50x/blob/main/Makefile)，在里面把编译、运行、`style50`、`check50` 和 `submit50` 全部收口：
+几十个子目录里逐个复制 `Makefile` 很难同步，只在仓库根目录放唯一一份 [`Makefile`](https://github.com/csfive/CS50x/blob/main/Makefile)，就能把编译、运行、`style50`、`check50` 和 `submit50` 收进同一组短命令：
 
 | 命令                | 作用                                                                         |
 | ------------------- | ---------------------------------------------------------------------------- |
@@ -121,10 +119,8 @@ clean:
 | `make sub credit`   | 提交到 CS50（`submit50`）                                                    |
 | `make clean`        | 清理所有 `.c` 对应的编译产物与 `.dSYM` 调试目录                              |
 
-整份脚本只需要重点了解三处设计思路：
-
-1. **全局变量注入**：用 `export C_INCLUDE_PATH` 与 `export LIBRARY_PATH` 把 `/opt/homebrew` 路径传给所有子进程，这样无论是 `clang` 还是 `make c` 唤起的 `check50`，都能直接找到 `libcs50`
-2. **目录匹配与多文件兼容**：按题目名去根目录或 `0*-*/` 下定位源码目录；遇到 `filter` 或 `speller` 这种自带官方子 `Makefile` 的多文件作业，自动切进子目录调用 `$(MAKE) -C`
-3. **本地离线与云端 `valgrind` 切换**：`make c` 默认走 `--offline` 秒测，遇到需要 `valgrind` 检查内存泄漏的题目（例如 `recover`、`inheritance`、`speller`）时，因为 Apple Silicon macOS 没有 `valgrind`，传 `REMOTE=1` 就会去掉离线参数直接交由 CS50 云端容器验收
+1. **全局变量注入**：用 `export C_INCLUDE_PATH` 与 `export LIBRARY_PATH` 把 `/opt/homebrew` 路径传给所有子进程，无论是 `clang` 还是 `make c` 唤起的 `check50`，都能直接找到 `libcs50`
+2. **目录匹配与多文件兼容**：按题目名去根目录或 `0*-*/` 下定位源码目录；遇到 `filter` 或 `speller` 这类自带官方子 `Makefile` 的多文件作业，自动切进子目录调用 `$(MAKE) -C`
+3. **本地离线与云端 `valgrind` 切换**：`make c` 默认走 `--offline` 秒测，遇到需要 `valgrind` 检查内存泄漏的题目（例如 `recover`、`inheritance`、`speller`）时，因为 Apple Silicon macOS 没有 `valgrind`，传 `REMOTE=1` 就会去掉离线参数直接交给 CS50 云端验收
 
 需要微调参数拦截或映射规则时，可以直接查看仓库里的完整 [`Makefile`](https://github.com/csfive/CS50x/blob/main/Makefile) 。
