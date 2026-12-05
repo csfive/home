@@ -108,30 +108,19 @@ char b[] = "HI!";  // b 在栈上开辟 4 字节数组并拷贝内容，改 b[0]
 
 同样道理，在函数里新建的局部数组 `char buf[64];` 不能直接 `return buf;`，因为函数一返回那块栈内存就已经退还给系统。需要把新造的数据带出函数时，必须用 `malloc` 放到堆上再返回指针，并由调用方在用完后 `free`。
 
-## `realloc`、链表顺序与 ASan
+## 释放堆内存与 ASan 报错
 
-操作堆内存时有三个地方最容易写错：
+放在堆上的内存不用等函数返回，必须自己写 `free` 归还，但也更容易因为多读了一步已经归还的地址而出问题。比如遍历释放链表时，如果随手先把当前节点放掉，下一行再去取 `cursor->next` 就会踩空：
 
 ```c
-// ① realloc 失败时旧指针依然有效，用 tmp 先接住再覆盖，否则旧内存地址会丢
-int *tmp = realloc(list, 4 * sizeof(int));
-if (tmp == NULL)
+// ❌ 先释放再取下一跳，读到了已归还的内存
+while (cursor != NULL)
 {
-    free(list);
-    return 1;
+    free(cursor);
+    cursor = cursor->next;
 }
-list = tmp;
-```
 
-```c
-// ② 链表头插：先让新节点牵住旧链表，再移动头指针
-n->next = list;
-list = n;
-```
-
-```c
-// ③ 释放链表：先存下下一跳再 free，否则会读到已归还的内存
-node *cursor = list;
+// ✅ 先存下当前节点或下一跳，再安全释放
 while (cursor != NULL)
 {
     node *tmp = cursor;
@@ -140,7 +129,7 @@ while (cursor != NULL)
 }
 ```
 
-释放完哈希表桶链后顺手补一句 `table[i] = NULL;`，能避免再次调用释放函数时重复释放同一块内存。平时本地开 AddressSanitizer 编译时，只要踩中提前读取已释放内存，程序会立刻停下并给出两段行号：
+平时在本地开 AddressSanitizer 编译时，只要踩中上面那种写法，程序会立刻停下并打出一份两段式的线索：
 
 ```text
 ERROR: AddressSanitizer: heap-use-after-free on address 0x602000000038
@@ -151,4 +140,4 @@ freed by thread T0 here:
     #1 0x104a1b7f8 in unload dictionary.c:93
 ```
 
-上面标出在哪里读了失效指针，下面 `freed by` 紧接着标出它是在哪一行被提前释放的，对照行号就能直接定位。
+上面标出你在第 94 行读了失效指针，下面 `freed by` 直接告诉你它早在第 93 行就被释放了，对照着就能很快修掉。另外还没指向有效目标的指针先初始化为 `NULL`，`free(p)` 之后也顺手把 `p = NULL`，就不会误把悬空地址传进下一次读取里。
