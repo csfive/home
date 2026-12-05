@@ -164,3 +164,5 @@ bool has_path(int start, int target)
 - 回到 `A` 的 `for` 循环，刚才那条岔路没走通，继续试下一条边 `A → B`，调用 `has_path(B, C)`
 - `B` 找到边 `B → C`，调用 `has_path(C, C)`，满足 `start == target` 返回 `true`
 - `B` 收到 `true` 立刻向上返回 `true`，`A` 收到 `true` 也立刻返回 `true`，整次搜索结束
+
+不需要自己手写栈或维护多层循环，只管把当前这一步的岔路和出口写对，剩下的回溯工作交给调用栈自己接力就行。

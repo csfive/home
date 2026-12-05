@@ -129,6 +129,13 @@ gdb --args ./caesar 13
 
 ## `debug50` 与 `lldb`
 
-- **`cs50.dev` 云端**：`debug50 ./buggy` 其实就是把 GDB 包进了 VS Code 界面，行号左侧点红点对应 `b`，Step Over 对应 `n`，Step Into 对应 `s`，Continue 对应 `c`
-- **macOS 本地**：Apple Silicon 上没有原生 `gdb`，系统自带的是 `lldb`，启动命令换成 `lldb -- ./buggy`（带参数写 `lldb -- ./caesar 13`），进去之后上面的 `b`、`r`、`n`、`s`、`p`、`l`、`c`、`q` 完全通用
-- **图形化断点**：习惯在编辑器里点红点看变量的，装好 [怎么搭建本地运行环境](/cs50x/setup) 里提到的 `CodeLLDB` 扩展，再配上 [`tasks.json`](https://github.com/csfive/CS50x/blob/main/.vscode/tasks.json) 与 [`launch.json`](https://github.com/csfive/CS50x/blob/main/.vscode/launch.json) 即可在集成终端里一键调试
+在 `cs50.dev` 里常用的 `debug50 ./buggy`，本质上只是把 GDB 套进了 VS Code 图形界面：点行号打红点对应 `b`，Step Over 对应 `n`，Step Into 对应 `s`，Continue 对应 `c`。
+
+回到 macOS，Apple Silicon 上没有原生 `gdb`，系统自带的是 `lldb`。启动方式稍微换一下，进去之后短命令完全通用：
+
+```bash
+lldb -- ./buggy
+lldb -- ./caesar 13
+```
+
+习惯在编辑器里点红点看变量的，配好 [怎么搭建本地运行环境](/cs50x/setup) 里的 `CodeLLDB` 扩展和调试配置，就能直接在 VS Code 里单步看内存。

@@ -53,16 +53,12 @@
 </svg>
 ```
 
-## `cs50.dev` 默认配置
+## 为什么 `cs50.dev` 不用写 `Makefile`
 
-在 `cs50.dev` 里写 `01-c/me/hello.c`，目录里不用放 `Makefile`，直接敲两条命令就能编译运行：
+在云端写一个 `hello.c`，目录里什么配置都没有，直接敲 `make hello` 就能生成可执行文件。能跑通靠的是两个隐藏前提：
 
-```bash
-make hello
-./hello
-```
-
-能直接跑通，是因为 GNU Make 自带隐式规则 `%: %.c`（默认展开成 `$(CC) $(CFLAGS) ... $^ $(LDLIBS) -o $@`），而云端镜像 `cs50/cli` 又在 [`etc/profile.d/cli.sh`](https://github.com/cs50/cli/blob/main/etc/profile.d/cli.sh#L46-L49) 里预配了三个环境变量：
+1. GNU Make 自带隐式规则 `%: %.c`，只要目录下有同名 `.c` 文件，它就会自动拼出 `$(CC) $(CFLAGS) ... $(LDLIBS)` 来编译
+2. 云端镜像 `cs50/cli` 在 [`etc/profile.d/cli.sh`](https://github.com/cs50/cli/blob/main/etc/profile.d/cli.sh#L46-L49) 里提前写好了三项全局环境变量：
 
 ```bash
 export CC="clang"
@@ -70,16 +66,11 @@ export CFLAGS="-ferror-limit=1 -gdwarf-4 -ggdb3 -O0 -std=c23 -Wall -Werror -Wext
 export LDLIBS="-lcrypt -lcs50 -lm"
 ```
 
-- `CC="clang"`：指定使用 `clang`，云端头文件和库装在系统默认路径 `/usr/include` 与 `/usr/lib`，不用额外指定
-- `-ferror-limit=1`：遇到第一个错误就停下，免得一处笔误牵出一整屏连锁报错
-- `-gdwarf-4 -ggdb3 -O0`：生成 DWARF 4 格式完整调试符号并关闭优化，确保 `gdb` 和 `valgrind` 能对上源码行号
-- `-std=c23 -Wall -Werror -Wextra -Wshadow`：按 C23 标准编译，开启常见警告和变量遮蔽检查，并把警告当成报错拦下来
-- `-Wno-gnu-folding-constant -Wno-sign-compare -Wno-unused-parameter -Wno-unused-variable -Wno-unused-but-set-variable`：放行常量折叠、有/无符号比较、未使用参数和未使用变量这几类警告
-- `LDLIBS="-lcrypt -lcs50 -lm"`：链接加密库、CS50 库和数学库
+这组编译参数刻意在初学阶段开了高强度护栏：`-ferror-limit=1` 让编译器遇到第一个错就停，免得满屏报错让人无从下手；`-Wall -Werror -Wextra -Wshadow` 把警告直接当错误处理；`-gdwarf-4 -ggdb3 -O0` 则保证后面用调试器时能看清每一行源码和变量。
 
-## 本地手动编译
+## 本地手动怎么编译
 
-回到 macOS，`libcs50` 装在 `/opt/homebrew`，系统默认 `make` 既找不到头文件也不会自动链接 `-lcs50`。想在本地保持和云端一样的编译检查，再补上内存检测，直接用 `clang` 编译 `01-c/me/hello.c` 要敲这么一长串：
+回到 macOS，`libcs50` 装在 `/opt/homebrew`，系统默认 `make` 既找不到头文件也不会自动链接 `-lcs50`。想在本地维持和云端一样的报错严格度，同时补上缺失的 `valgrind` 内存检查，手动编译 `hello.c` 要带齐这几个参数：
 
 ```bash
 clang -fsanitize=signed-integer-overflow -fsanitize=undefined -fsanitize=address \
@@ -88,19 +79,13 @@ clang -fsanitize=signed-integer-overflow -fsanitize=undefined -fsanitize=address
   -Wno-unused-variable -Wno-unused-but-set-variable -Wshadow \
   -I/opt/homebrew/include -L/opt/homebrew/lib -lcs50 \
   01-c/me/hello.c -o 01-c/me/hello
-./01-c/me/hello
 ```
 
-对比云端的 `cli.sh`，本地主要调了这几项：
+比起云端配置，本地只多加了三项 sanitizer 检查用来在运行时抓整数溢出和内存越界，并把头/库搜索路径指向 Homebrew 目录（macOS 系统库已内置 `crypt` 和 `m`，不用再写 `-lcrypt -lm`）。
 
-- `-fsanitize=signed-integer-overflow -fsanitize=undefined -fsanitize=address`：开启有符号整数溢出、未定义行为和内存越界/泄漏检查，顶替 macOS 上跑不了的 `valgrind`
-- `-I/opt/homebrew/include` 与 `-L/opt/homebrew/lib`：告诉编译器去 Homebrew 目录找 `cs50.h` 和 `libcs50.dylib`
-- `-lcs50`：链接 CS50 库，macOS 已把 `crypt` 和数学库合进系统库 `libSystem`，不用加 `-lcrypt` 和 `-lm`
-- `-o 01-c/me/hello`：指定生成的可执行文件路径，不写默认输出 `a.out`
+## 单目录 `Makefile`
 
-## 单目录 Makefile
-
-在 `01-c/me/` 里写一份最简 `Makefile`，在目录里直接敲 `make` 就能编译：
+每次敲这么长一串 `clang` 显然不现实。如果在单道题目的目录里放一份最简 `Makefile`，以后进目录敲一句 `make` 就够了：
 
 ```makefile [01-c/me/Makefile]
 CC     := clang
@@ -116,109 +101,30 @@ clean:
 	rm -f hello
 ```
 
-- `hello: hello.c`：左边是目标、右边是依赖，不带参数敲 `make` 默认跑第一个普通目标，只有 `hello` 不存在或 `hello.c` 比它新时才会重新编译
-- `:=`、`$<` 与 `$@`：`:=` 在定义时立即求值，`$@` 展开成目标 `hello`，`$<` 展开成第一个依赖 `hello.c`
-- **Tab 缩进**：规则下的命令行必须用真正的 Tab 开头，写成空格会直接报 `missing separator`
-- `.PHONY: clean`：声明伪目标，免得目录里碰巧有同名文件 `clean` 时 `make clean` 被当成已是最新而跳过
+写法上只记住四个要点即可：
 
-## 根目录 Makefile
+- `hello: hello.c`：左边是目标、右边是依赖，只有可执行文件不存在或源码有更新时才重新编译
+- `$@` 和 `$<`：自动变量，分别展开成当前目标名 `hello` 与第一个依赖 `hello.c`
+- **命令行必须用 Tab 缩进**：写空格会直接触发 `missing separator`
+- `.PHONY: clean`：声明伪目标，防止目录里恰巧有同名文件时跳过清理命令
 
-第一周就有 6 个题目目录，每个目录各放一份 `Makefile` 既重复又难同步。干脆只在仓库根目录放一份，把编译、运行、`style50`、`check50`、`submit50` 和清理全收进来，日常只用敲这几条命令：
+## 根目录统一 `Makefile`
 
-| 命令                | 作用                                                                             |
-| ------------------- | -------------------------------------------------------------------------------- |
-| `make r me`         | 编译并运行 `01-c/me/hello.c`                                                     |
-| `make r caesar 13`  | 编译并传参运行 `02-arrays/caesar/caesar.c`（特殊参数用 `ARGS="-1"`）             |
-| `make s mario-less` | 对 `01-c/mario-less/mario.c` 运行 `style50`                                      |
-| `make c mario-less` | 离线运行 `check50` 评测 `mario/less`（`UPDATE=1` 刷新用例，`REMOTE=1` 云端运行） |
-| `make sub credit`   | 提交 `01-c/credit/credit.c` 到 CS50                                              |
-| `make clean`        | 清理所有 `.c` 对应的可执行文件和 `.dSYM` 目录                                    |
+题目多起来以后，往几十个子目录里逐个复制 `Makefile` 既麻烦又难同步。更省心的做法是在仓库根目录维护唯一一份 [`Makefile`](https://github.com/csfive/CS50x/blob/main/Makefile)，在里面把编译、运行、`style50`、`check50` 和 `submit50` 全部收口：
 
-### 环境注入与编译参数
+| 命令                | 作用                                                                         |
+| ------------------- | ---------------------------------------------------------------------------- |
+| `make r me`         | 编译并运行 `01-c/me/hello.c`                                                 |
+| `make r caesar 13`  | 编译并传参运行 `02-arrays/caesar/caesar.c`（负数或带空格参数用 `ARGS="-1"`） |
+| `make s mario-less` | 运行 `style50` 风格检查                                                      |
+| `make c mario-less` | 离线运行 `check50`（`UPDATE=1` 刷新用例，`REMOTE=1` 云端运行）               |
+| `make sub credit`   | 提交到 CS50（`submit50`）                                                    |
+| `make clean`        | 清理所有 `.c` 对应的编译产物与 `.dSYM` 调试目录                              |
 
-```makefile
-export C_INCLUDE_PATH := /opt/homebrew/include
-export LIBRARY_PATH   := /opt/homebrew/lib
+整份脚本只需要重点了解三处设计思路：
 
-CC      := clang
-CFLAGS  := -fsanitize=signed-integer-overflow -fsanitize=undefined -fsanitize=address \
-           -ferror-limit=1 -gdwarf-4 -ggdb3 -O0 -std=c23 -Wall -Werror -Wextra \
-           -Wno-gnu-folding-constant -Wno-sign-compare -Wno-unused-parameter \
-           -Wno-unused-variable -Wno-unused-but-set-variable -Wshadow
-LDLIBS  := -lcs50
-YEAR    ?= 2026
-```
+1. **全局变量注入**：用 `export C_INCLUDE_PATH` 与 `export LIBRARY_PATH` 把 `/opt/homebrew` 路径传给所有子进程，这样无论是 `clang` 还是 `make c` 唤起的 `check50`，都能直接找到 `libcs50`
+2. **目录匹配与多文件兼容**：按题目名去根目录或 `0*-*/` 下定位源码目录；遇到 `filter` 或 `speller` 这种自带官方子 `Makefile` 的多文件作业，自动切进子目录调用 `$(MAKE) -C`
+3. **本地离线与云端 `valgrind` 切换**：`make c` 默认走 `--offline` 秒测，遇到需要 `valgrind` 检查内存泄漏的题目（例如 `recover`、`inheritance`、`speller`）时，因为 Apple Silicon macOS 没有 `valgrind`，传 `REMOTE=1` 就会去掉离线参数直接交由 CS50 云端容器验收
 
-- `export C_INCLUDE_PATH` / `LIBRARY_PATH`：把 Homebrew 路径导出给子进程，不管直接调 `clang` 还是 `make c` 启动的 `check50` 都能直接找到 `libcs50`，不用再到处写 `-I` 和 `-L`
-- `CFLAGS` 与 `LDLIBS`：保留云端 `cli.sh` 的全部编译参数，叠上三项 sanitizer 检查，库只留 `-lcs50`
-- `YEAR ?= 2026`：条件赋值，未指定时默认 `2026`，跑往年题库时传 `YEAR=2025` 就能覆盖
-
-### 解析动作与参数
-
-```makefile
-ACTIONS := b r s c sub build run style check submit
-ifeq ($(filter $(firstword $(MAKECMDGOALS)),$(ACTIONS)),$(firstword $(MAKECMDGOALS)))
-  NAME := $(word 2,$(MAKECMDGOALS))
-  ifneq ($(NAME),)
-    $(eval .PHONY: $(NAME))
-    $(eval $(NAME):;@:)
-  endif
-  ifeq ($(filter $(firstword $(MAKECMDGOALS)),r run),$(firstword $(MAKECMDGOALS)))
-    RUN_ARGS := $(wordlist 3,$(words $(MAKECMDGOALS)),$(MAKECMDGOALS))
-    $(foreach a,$(filter-out $(ACTIONS) $(NAME) help clean,$(sort $(RUN_ARGS))),$(eval .PHONY: $(a))$(eval $(a):;@:))
-  endif
-endif
-```
-
-敲 `make r caesar 13` 时，`make` 默认会把 `r`、`caesar` 和 `13` 当成三个依次构建的目标。这里把第二个词拦下来当题名，执行 `r` 或 `run` 时再把第三个词往后全部收作运行参数：
-
-- `MAKECMDGOALS` 与 `filter`：拿到命令行传入的目标列表，确认第一个词在 `ACTIONS` 里后，把第二个词存进 `NAME`
-- `wordlist` 与 `RUN_ARGS`：仅在动作是 `r` 或 `run` 时截取第 3 个词往后的位置参数，供运行阶段原样传给程序
-- `sort`、`filter-out` 与 `$(foreach ...)`：把这些参数去重并排除已有目标名后，用 `$(eval ...)` 注册成执行静默空命令 `@:` 的伪目标，免得 `make` 报错找不到对应规则或报重复定义警告
-
-### 定位源码与映射题库
-
-```makefile
-DIR        := $(firstword $(wildcard $(NAME) 0*-*/$(NAME)))
-SRC        := $(firstword $(wildcard $(DIR)/*.c))
-BIN        := $(basename $(SRC))
-BASE_NAME  := $(notdir $(patsubst %/,%,$(NAME)))
-AUTO_SLUG  := $(subst -less,/less,$(subst -more,/more,$(BASE_NAME)))
-SLUG       := $(if $(S),$(S),$(AUTO_SLUG))
-CHECK_MODE = $(if $(REMOTE),,$(if $(UPDATE),--local,--offline))
-```
-
-- `DIR`：用 `wildcard` 从当前目录或 `0*-*/` 下定位题目路径，比如 `mario-less` 会匹配到 `01-c/mario-less`
-- `SRC` 与 `BIN`：抓取该目录下的 `.c` 文件（目录叫 `me`、源码叫 `hello.c` 也能匹配），再用 `basename` 去掉 `.c` 当可执行文件路径
-- `BASE_NAME` 与 `AUTO_SLUG`：`patsubst` 去尾斜杠、`notdir` 取目录名后，把 `-less` 和 `-more` 替换成 `/less` 与 `/more` 得到 `mario/less`
-- `SLUG`：默认用 `AUTO_SLUG`，遇到目录名和题库不一致的情况可以传 `S=...` 覆盖
-- `CHECK_MODE`：默认走 `--offline` 离线秒测，传 `UPDATE=1` 时切到 `--local` 刷新本地用例，遇到需要 `valgrind` 的题目传 `REMOTE=1` 留空参数直接上传云端评测（Apple Silicon macOS 上没有 `valgrind`）
-
-### 动作目标与清理
-
-```makefile
-.DEFAULT_GOAL := help
-
-b:
-	@test -n "$(NAME)" || { echo "Usage: make r <name> (e.g. make r me)"; exit 1; }
-	@test -n "$(DIR)" || { echo "Error: '$(NAME)' not found under $(NAME)/ or 0*-*/$(NAME)/"; exit 1; }
-	@if [ -f "$(DIR)/Makefile" ]; then $(MAKE) -C "$(DIR)"; else $(CC) $(CFLAGS) $(SRC) -o $(BIN) $(LDLIBS); fi
-
-r: b
-	./$(BIN)$(if $(RUN_ARGS), $(RUN_ARGS))$(if $(ARGS), $(ARGS))
-
-c:
-	@test -n "$(NAME)" || { echo "Usage: make c <name> (e.g. make c me)"; exit 1; }
-	@test -n "$(DIR)" || { echo "Error: '$(NAME)' not found under $(NAME)/ or 0*-*/$(NAME)/"; exit 1; }
-	cd $(DIR) && check50 $(CHECK_MODE) cs50/problems/$(YEAR)/x/$(SLUG)
-
-clean:
-	@find . -maxdepth 4 -name '*.c' -exec sh -c 'for f; do rm -f "$${f%.c}"; rm -rf "$${f%.c}.dSYM"; done' _ {} +
-```
-
-- `.DEFAULT_GOAL := help`：直接敲 `make` 不带参数时打印用法说明
-- `@test -n`：`@` 用来隐藏命令回显，先确认题名和目录都存在，缺参直接提示用法并退出
-- `b`：遇到自带官方 `Makefile` 的多文件作业自动用 `$(MAKE) -C` 进子目录编译，单文件题直接调 `clang`
-- `r`：把 `b` 设为依赖，编完直接运行并拼接 `RUN_ARGS` 与 `ARGS`，以 `-` 开头或含空格的特殊参数改走 `ARGS="-1"` 避免被 `make` 提前解析
-- `s`、`c` 与 `sub`：做完同样的校验后分别跑 `style50`、`check50` 和 `submit50`，评测和提交前先 `cd $(DIR)` 确保只检查当前目录
-- `clean`：macOS 开 `-ggdb3` 会在可执行文件旁生成 `.dSYM` 调试目录，扫描 4 层内的 `.c` 文件并用 Shell 参数展开 `${f%.c}` 把可执行文件和 `.dSYM` 一并删掉（`$$` 用来把 `$` 转义留给 Shell）
+需要微调参数拦截或映射规则时，可以直接查看仓库里的完整 [`Makefile`](https://github.com/csfive/CS50x/blob/main/Makefile) 。

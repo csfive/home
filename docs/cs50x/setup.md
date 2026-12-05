@@ -42,108 +42,49 @@
 
 ## 工具链与 libcs50
 
+先装齐编译器、`uv` 和 CS50 命令行三件套，最后把 `libcs50` 从源码编进 `/opt/homebrew`：
+
 ```bash
-# 1. 系统 C 工具链（clang、clangd、make、libc）
+# 1. 系统 C 工具链（clang、clangd、make、lldb）
 xcode-select --install
 
-# 2. Homebrew 安装格式化器与 Python CLI 管理工具 uv
+# 2. 格式化工具与 Python CLI 管理工具
 brew install clang-format uv
 
-# 3. 用 uv 隔离安装 CS50 三件套（独立虚拟环境，不污染系统 Python）
+# 3. 隔离安装 CS50 三件套，不污染系统 Python
 uv tool install check50
 uv tool install style50
 uv tool install submit50
 
-# 4. libcs50 不在 Homebrew 官方源中，直接从源码装进 /opt/homebrew
-git clone https://github.com/cs50/libcs50.git
+# 4. 从源码安装 libcs50 到 /opt/homebrew
+git clone https://github.com/csfive/libcs50.git || git clone https://github.com/cs50/libcs50.git
 DESTDIR=/opt/homebrew make -C libcs50 install
 ```
 
-装完后，头文件和动态库会落在 `/opt/homebrew/include/cs50.h` 与 `/opt/homebrew/lib/libcs50.dylib`。
+装完后，头文件和动态库会落在 `/opt/homebrew/include/cs50.h` 与 `/opt/homebrew/lib/libcs50.dylib`。平时自己编译只需指定这两个目录就能找到 `<cs50.h>`。
 
-## VS Code 扩展
+## 编辑器与对齐配置
 
-- **必装 `clangd`**（`llvm-vs-code-extensions.vscode-clangd`）：提供代码补全、悬停文档、实时诊断和 `clang-format` 格式化
-- **推荐 `CodeLLDB`**（`vadimcn.vscode-lldb`）：断点调试器，后面查指针和内存越界很顺手
-- **不要装微软的 `C/C++`**（`ms-vscode.cpptools`）：和 `clangd` 功能重叠，混装会互相抢语言服务
+VS Code 里只保留两款扩展就能覆盖补全、格式化和断点调试，注意不要安装微软官方的 `C/C++`（`ms-vscode.cpptools`），否则会和 `clangd` 抢语言服务：
 
-## `.clang-format` 与 `style50`
+- `clangd`：负责代码补全、类型检查和保存自动格式化
+- `CodeLLDB`：负责图形化断点调试和内存变量查看
 
-看 `style50` 的 [源码](https://github.com/cs50/style50/blob/main/style50/languages.py#L14-L21) 会发现，它只是把标准 `clang-format` 包了一层，又补上了字符级 diff、打分和注释统计。把其中的 [`C.styleConfig`](https://github.com/cs50/style50/blob/main/style50/languages.py#L18) 放进 `.clang-format`，格式化时就能和 `style50` 对齐：
+对齐课程风格与编译选项的四份配置文件都已经收进代码仓根目录：
 
-```yaml [.clang-format]
-BasedOnStyle: LLVM
-AllowShortFunctionsOnASingleLine: Empty
-BreakBeforeBraces: Custom
-BraceWrapping:
-  AfterCaseLabel: true
-  AfterControlStatement: Always
-  AfterFunction: true
-  AfterStruct: true
-  BeforeElse: true
-  BeforeWhile: true
-ColumnLimit: 100
-IndentCaseLabels: true
-IndentWidth: 4
-SpaceAfterCStyleCast: true
-TabWidth: 4
-```
+- [`.clang-format`](https://github.com/csfive/CS50x/blob/main/.clang-format)：照搬 `style50` 源码里 [`C.styleConfig`](https://github.com/cs50/style50/blob/main/style50/languages.py#L18) 的缩进与大括号规则，保存代码时就顺手排齐
+- [`.clangd`](https://github.com/csfive/CS50x/blob/main/.clangd)：补上 `/opt/homebrew/include` 和 `-std=c23 -Wall -Wextra -Wshadow`，并强制把 `.h` 当 C 头文件解析，避免误按 Objective-C++ 报错
+- [`.vscode/settings.json`](https://github.com/csfive/CS50x/blob/main/.vscode/settings.json)：固定调用系统 `/usr/bin/clangd`，开启后台索引和保存自动格式化，同时禁用头文件自动插入
+- [`.vscode/tasks.json`](https://github.com/csfive/CS50x/blob/main/.vscode/tasks.json) 与 [`.vscode/launch.json`](https://github.com/csfive/CS50x/blob/main/.vscode/launch.json)：给 `CodeLLDB` 提供一键编译和集成终端调试入口
 
-## `.clangd` 与编辑器配置
+## 本地与云端的差异
 
-`.clangd` 用来把 `/opt/homebrew/include` 加进头文件搜索路径，让 `#include <cs50.h>` 不报红，顺便开 `-Wshadow` 提醒内外层变量遮蔽：
+| 差异点           | `cs50.dev` 云端（Linux）                                                    | macOS 本地（Apple Silicon）                                              |
+| ---------------- | --------------------------------------------------------------------------- | ------------------------------------------------------------------------ |
+| **头文件与库**   | 位于默认路径 `/usr/include`、`/usr/lib`                                     | 位于 `/opt/homebrew`，需要传路径或由 `Makefile` 注入                     |
+| **标准系统库**   | 需要链接 `-lcrypt -lm`                                                      | 已并入系统库，只链接 `-lcs50` 即可                                       |
+| **内存越界检查** | 后端跑 [`valgrind`](https://github.com/cs50/check50/blob/main/check50/c.py) | 没有 `valgrind`，本地改开 `-fsanitize=address,undefined`（ASan + UBSan） |
 
-```yaml [.clangd]
-CompileFlags:
-  Add:
-    - -I/opt/homebrew/include
-    - -std=c23
-    - -Wall
-    - -Wextra
-    - -Wshadow
----
-If:
-  PathMatch: .*\.h
-CompileFlags:
-  Add:
-    - -xc-header
-```
+`check50` 源码里只传了简单的 `clang -std=c11 -ggdb -lm -lcs50`，不会自动找 Homebrew 目录。另外，`check50` 与 `submit50` 都只检查当前命令所在目录下的目标文件，外层按周建目录不影响评测。跑过一次 `--local` 把题库缓存在本地后，日常加 `--offline` 就能断网秒测；遇到带 `valgrind` 检查的题目再传云端跑一次就行。
 
-后半段用来避免 macOS 下 `clangd` 默认把 `.h` 当成 Objective-C++ 解析而与 `-std=c23` 冲突。这里不加 `-Werror` 和 `-fsanitize=...`，避免写到一半编辑器满屏红线干扰节奏，留到终端编译时再拦就行。
-
-编辑器配置固定调用系统自带的 `/usr/bin/clangd`，传入三个参数并开启 C 文件保存自动格式化：
-
-- `--background-index`：后台建立代码索引，跳转定义和查找引用更快
-- `--clang-tidy`：开启静态分析，提前提示常见写法问题
-- `--header-insertion=never`：禁止补全函数时自动插入 macOS 内部头文件
-- `[c]`：指定 C 文件默认用 `clangd` 格式化，并在保存时自动触发
-
-```json [.vscode/settings.json]
-{
-  "clangd.path": "/usr/bin/clangd",
-  "clangd.arguments": ["--background-index", "--clang-tidy", "--header-insertion=never"],
-  "[c]": {
-    "editor.defaultFormatter": "llvm-vs-code-extensions.vscode-clangd",
-    "editor.formatOnSave": true
-  }
-}
-```
-
-## `check50` 与本地差异
-
-顺着 `check50` 的 [交互调度](https://github.com/cs50/check50/blob/main/check50/_api.py#L10) 和 [C 编译源码](https://github.com/cs50/check50/blob/main/check50/c.py#L10-L16) 看下来，运行机制还是很清晰的：
-
-- 用 Python 的 `pexpect` 开伪终端模拟输入，再比对 `stdout` 和退出码
-- 测试用例在 [cs50/problems](https://github.com/cs50/problems/tree/2026/x) 对应分支里，跑过一次 `--local` 缓存到 `~/.local/share/check50/cs50/problems` 后，加 **`--offline`** 就能断网秒测
-- `check50.c.compile()` 直接调用 `clang -std=c11 -ggdb -lm -lcs50`，不会带 Homebrew 路径，需要靠环境变量注入（见 [怎么写 Makefile](/cs50x/makefile) 的 `export` 写法）
-
-| 差异点                       | `cs50.dev` 云端（Linux）                                                        | macOS 本地（Apple Silicon）                                                    |
-| ---------------------------- | ------------------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
-| **头/库路径**                | 默认位于 `/usr/include`、`/usr/lib`                                             | 装在 `/opt/homebrew`，由 `Makefile` 注入 `C_INCLUDE_PATH` / `LIBRARY_PATH`     |
-| **系统库 `-lcrypt` / `-lm`** | `make` 默认会追加 `-lcrypt -lm`                                                 | macOS 已合进系统库，不用加                                                     |
-| **内存越界与泄漏检查**       | 后端跑 [`valgrind`](https://github.com/cs50/check50/blob/main/check50/c.py#L75) | 不支持 `valgrind`，平时编译改开 `-fsanitize=address,undefined`（ASan + UBSan） |
-
-## `submit50` 与目录结构
-
-- 在 GitHub 配好 SSH 公钥（`ssh -T git@github.com` 能通），再到 [submit.cs50.io](https://submit.cs50.io) 授权一次账号，就能正常使用在线 `check50` 和 `submit50`
-- 看题库的 [`.cs50.yml`](https://github.com/cs50/problems/blob/2026/x/mario/less/.cs50.yml#L1-L7) 可知，`check50` 和 `submit50` **只检查当前目录下的目标文件**（如 `mario.c`），所以外层目录随便怎么分层（比如按周放 `01-c/mario-less/`）都没影响
+完整的编译、参数透传和云端切换都封装在了根目录的脚本里，具体写法见 [怎么写 Makefile](/cs50x/makefile) 。
