@@ -48,5 +48,5 @@ bun run check    # format:check + build
 
 ## 当前进度锚点
 
-- **CS50x**：跳过 Week 0，Week 1–5（C，20 题）、Week 6（Python，7 题）、Week 7（SQL，3 题）、Week 8（HTML/CSS/JS，2 题：`trivia`、`homepage`）、Week 9（Flask，2 题：`birthdays`、`finance`）与 Week 10（`The End`，无作业）均已完结，已推送至 `origin/main` `5800b1a`（课前底稿在 `CS50x/notes/week1-c.md` ~ `week7-sql.md`、`week9-flask.md`；`Makefile` 已覆盖 C / Python / SQL / 静态网页 / Flask 五模），Final Project 暂时搁置。
-- **csfive-home**：`CS50x` 已按「本地工作流」（`setup.md`、`makefile.md`）、「C」（`c.md`、`gdb.md`、`recursion.md`、`pointers.md`、`tips.md`）与「SQL 与 Web」（`sql.md`、`web.md`）三个分组沉淀完成 Week 1–9 全部核心笔记（Week 10 已完结无新增，Final Project 暂时搁置）。
+- **CS50x**：跳过 Week 0，Week 1–10 已完结，Final Project 暂搁（`origin/main` `5800b1a`）。
+- **csfive-home**：`CS50x` 核心笔记（本地工作流、C、SQL 与 Web）已全部沉淀完成。
