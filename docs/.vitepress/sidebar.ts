@@ -22,15 +22,27 @@ export const sidebar: DefaultTheme.SidebarMulti = {
       items: [{ text: '索引', link: '/cs50x/' }],
     },
     {
-      text: 'C',
+      text: '本地工作流',
       items: [
         { text: '怎么搭建本地运行环境', link: '/cs50x/setup' },
         { text: '怎么写 Makefile', link: '/cs50x/makefile' },
+      ],
+    },
+    {
+      text: 'C',
+      items: [
         { text: 'C 语言是怎么运行的', link: '/cs50x/c' },
-        { text: '怎么用 GDB 调试', link: '/cs50x/gdb' },
+        { text: '怎么用 GDB 和 LLDB 调试', link: '/cs50x/gdb' },
         { text: '怎么理解递归', link: '/cs50x/recursion' },
         { text: '怎么理解指针', link: '/cs50x/pointers' },
         { text: '写 C 时的几个细节', link: '/cs50x/tips' },
+      ],
+    },
+    {
+      text: 'SQL 与 Web',
+      items: [
+        { text: '写 SQL 时的索引与几个坑', link: '/cs50x/sql' },
+        { text: '一次表单提交背后发生了什么', link: '/cs50x/web' },
       ],
     },
   ],

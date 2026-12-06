@@ -26,9 +26,9 @@ bun run check    # format:check + build
 
 ## 笔记站写作与验收规范
 
-- **图先于字，拒绝模板趋同**：
-  - 全站只使用 Mermaid（` ```mermaid `）与浅深色自适应定制 SVG 示意图（` ```svg-diagram `，配色使用站点 CSS 变量），不做实机截图或 GIF。
-  - 每篇的 SVG 必须按主题设计不同视觉结构（如架构栈、命令行拆解、文件蜕变链、数轴与圆环、调试窗口、调用阶梯），避免多篇文章套用趋同的「框 + 箭头」模板。
+- **按需插图，拒绝模板趋同**：
+  - 全站只使用浅深色自适应定制 SVG 示意图（` ```svg-diagram `，配色使用站点 CSS 变量）与 Mermaid（` ```mermaid `），不做实机截图或 GIF；不强制每篇都放图，也不强制放在开头，只在插图确实能让概念更易懂的章节放入。
+  - 每张 SVG 必须按主题设计不同视觉结构（如命令行拆解、文件蜕变链、调试窗口、调用阶梯、内存网格、表关系与时序图），避免多篇文章套用趋同的「框 + 箭头」模板。
   - **不写自测题、复习检查清单或考题式追问**，只追求短小清晰、让人愿意反复点开重看。
 - **行文平实，去 AI 味**：
   - 循序渐进、不堆砌复杂底层细节；直述结论与实际用法，避免 AI 套话（如「并不是 A，而是 B」）、生造对称词与口诀式表达（如「去程压栈、回程恢复」「只盯两件事」）、说教腔、破折号 `——` 及无关的括号补充。
@@ -49,4 +49,4 @@ bun run check    # format:check + build
 ## 当前进度锚点
 
 - **CS50x**：跳过 Week 0，Week 1–5（C，20 题）、Week 6（Python，7 题）、Week 7（SQL，3 题）、Week 8（HTML/CSS/JS，2 题：`trivia`、`homepage`）与 Week 9（Flask，2 题：`birthdays`、`finance`）均已完成并 `submit50` 提交，已推送至 `origin/main` `729321a`（课前底稿在 `CS50x/notes/week1-c.md` ~ `week7-sql.md`、`week9-flask.md`；`Makefile` 已覆盖 C / Python / SQL / 静态网页 / Flask 五模），待进入 Week 10 / Final Project。
-- **csfive-home**：`CS50x / C` 下已发布 `index.md`、`setup.md`、`makefile.md`、`c.md`、`gdb.md`、`recursion.md`、`pointers.md`、`tips.md`，C 语言阶段已全部沉淀收官，待整理 Week 6–9 笔记并进入 Week 10 / Final Project。
+- **csfive-home**：`CS50x` 已按「本地工作流」（`setup.md`、`makefile.md`）、「C」（`c.md`、`gdb.md`、`recursion.md`、`pointers.md`、`tips.md`）与「SQL 与 Web」（`sql.md`、`web.md`）三个分组沉淀完成 Week 1–9 全部核心笔记，待进入 Week 10 / Final Project。

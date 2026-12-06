@@ -1,6 +1,36 @@
 # 怎么理解递归
 
-递归就是函数在内部调用自己，理解每次调用都在栈上保留独立的变量和暂停位置，就能看懂从简单打印到分支搜索的执行过程。
+递归就是函数在内部调用自己。只要看懂每次调用都在栈上留着独立的变量和暂停位置，从简单打印到分支搜索就都能顺下来。
+
+## 调用栈
+
+函数 `A` 调用函数 `B` 时很好理解：`A` 停在调用 `B` 的那一行等结果，等 `B` 执行完 `return`，`A` 再从暂停的下一行继续往下跑。
+
+递归没有引入任何新机制，只是 `A` 调用的是带着不同参数的另一个自己。**每次调用都会在调用栈上新开一块独立空间**，就像桌上新叠一张便签纸：里面记着这次调用自己的参数和暂停位置，所以外层的 `n = 3` 不会被内层的 `n = 2` 覆盖。
+
+## 画金字塔
+
+看 CS50x 第三周用递归画金字塔的例子：
+
+```c
+void draw(int n)
+{
+    if (n <= 0)
+    {
+        return;
+    }
+
+    draw(n - 1);
+
+    for (int i = 0; i < n; i++)
+    {
+        printf("#");
+    }
+    printf("\n");
+}
+```
+
+调用 `draw(3)` 时，调用栈里压入和弹出的过程长这样：
 
 ```svg-diagram
 <svg viewBox="0 0 680 250" role="img" aria-label="draw(3) 调用栈卡片压入与弹出过程示意图" xmlns="http://www.w3.org/2000/svg">
@@ -41,50 +71,22 @@
   <text x="504" y="72" text-anchor="middle" font-size="11" fill="var(--muted-foreground)">draw(0) 弹出，什么也不印</text>
 
   <rect x="372" y="96" width="264" height="38" rx="8" fill="var(--sidebar)" stroke="var(--success)" stroke-width="1.2" />
-  <text x="390" y="120" font-size="11.5" font-family="var(--font-mono)" fill="var(--foreground)">回到 draw(1)</text>
-  <text x="618" y="120" text-anchor="end" font-size="11.5" font-weight="600" font-family="var(--font-mono)" fill="var(--success)">打印 #</text>
+  <text x="390" y="120" font-size="11.5" fill="var(--foreground)">回到 <tspan font-family="var(--font-mono)" font-weight="600">draw(1)</tspan></text>
+  <text x="618" y="120" text-anchor="end" font-size="11.5" fill="var(--success)">打印 <tspan font-family="var(--font-mono)" font-weight="600">#</tspan></text>
 
   <rect x="372" y="144" width="264" height="38" rx="8" fill="var(--sidebar)" stroke="var(--success)" stroke-width="1.2" />
-  <text x="390" y="168" font-size="11.5" font-family="var(--font-mono)" fill="var(--foreground)">回到 draw(2)</text>
-  <text x="618" y="168" text-anchor="end" font-size="11.5" font-weight="600" font-family="var(--font-mono)" fill="var(--success)">打印 ##</text>
+  <text x="390" y="168" font-size="11.5" fill="var(--foreground)">回到 <tspan font-family="var(--font-mono)" font-weight="600">draw(2)</tspan></text>
+  <text x="618" y="168" text-anchor="end" font-size="11.5" fill="var(--success)">打印 <tspan font-family="var(--font-mono)" font-weight="600">##</tspan></text>
 
   <rect x="372" y="192" width="264" height="38" rx="8" fill="var(--sidebar)" stroke="var(--success)" stroke-width="1.2" />
-  <text x="390" y="216" font-size="11.5" font-family="var(--font-mono)" fill="var(--foreground)">回到 draw(3)</text>
-  <text x="618" y="216" text-anchor="end" font-size="11.5" font-weight="600" font-family="var(--font-mono)" fill="var(--success)">打印 ###</text>
+  <text x="390" y="216" font-size="11.5" fill="var(--foreground)">回到 <tspan font-family="var(--font-mono)" font-weight="600">draw(3)</tspan></text>
+  <text x="618" y="216" text-anchor="end" font-size="11.5" fill="var(--success)">打印 <tspan font-family="var(--font-mono)" font-weight="600">###</tspan></text>
 
   <line x1="656" y1="54" x2="656" y2="224" stroke="var(--success)" stroke-width="1.6" marker-end="url(#cs50-rec-pop)" />
 </svg>
 ```
 
-## 调用栈
-
-函数 `A` 调用函数 `B` 时，大家都很容易理解：`A` 停在调用 `B` 的那一行等结果，等 `B` 执行完 `return`，`A` 再从刚才暂停的下一行继续往下跑。
-
-递归没有引入任何新机制，只是 `A` 调用的是带着不同参数的另一个自己。**每次调用都会在调用栈上新开一块独立空间**，就像桌上新叠一张便签纸：里面保存着这次调用自己的参数和暂停位置，所以外层的 `n = 3` 不会被内层的 `n = 2` 覆盖。
-
-## 画金字塔
-
-看 CS50x 第三周用递归画金字塔的例子：
-
-```c
-void draw(int n)
-{
-    if (n <= 0)
-    {
-        return;
-    }
-
-    draw(n - 1);
-
-    for (int i = 0; i < n; i++)
-    {
-        printf("#");
-    }
-    printf("\n");
-}
-```
-
-调用 `draw(3)` 时，执行顺序按时间线展开就是这 6 步：
+按时间线展开就是这 6 步：
 
 | 步骤 | 当前函数              | 做了什么                                       |
 | ---- | --------------------- | ---------------------------------------------- |
@@ -95,11 +97,11 @@ void draw(int n)
 | 5    | `draw(1)`             | 恢复执行，用自己的 `n = 1` 印出 `#` 后返回     |
 | 6    | `draw(2)` → `draw(3)` | 依次恢复执行，分别印出 `##` 和 `###` 后结束    |
 
-如果把 `draw(n - 1);` 挪到 `for` 循环后面，每层会先用自己的 `n` 打印再暂停往下调，输出就会变成从 `###` 倒着印到 `#`。
+如果把 `draw(n - 1);` 挪到 `for` 循环后面，每层会先用自己的 `n` 打印再往下调，输出就会变成从 `###` 倒着印到 `#`。
 
 ## 返回值与出口
 
-上面的 `draw` 没有返回值。如果函数需要把计算结果传回给外层，看一个求 $1 + 2 + \dots + n$ 的例子：
+上面的 `draw` 没有返回值。如果需要把计算结果传回外层，看一个求 $1 + 2 + \dots + n$ 的例子：
 
 ```c
 int sum(int n)
@@ -124,18 +126,18 @@ sum(3)
 = 6
 ```
 
-从 `draw` 和 `sum` 可以看出，一个能正常停下来的递归函数必须同时具备两件事：
+从 `draw` 和 `sum` 可以看出，一个能停下来的递归函数要同时有两件事：
 
 - **终止条件（Base Case）**：最简单、不用再往下调用的出口，比如 `n <= 0` 或 `n <= 1`
 - **缩小规模（Recursive Case）**：每次把参数朝终止条件推近一步，比如传 `n - 1`
 
-漏写终止条件，或者参数没有缩小（例如误把 `n - 1` 写成 `n`），栈帧会一直往上叠直到内存耗尽，程序直接崩溃。
+漏写终止条件，或者参数没有缩小（比如误把 `n - 1` 写成 `n`），栈帧会一直往上叠直到内存耗尽，程序就会崩溃。
 
 ## Tideman 判环
 
-画金字塔和求和用普通 `for` 循环其实更简单，它们只是用来看懂调用栈。真正需要递归的，是**不知道要深入几层、而且每层还有多条岔路**的问题，你没法提前写死嵌套几层 `for` 循环。
+画金字塔和求和用普通 `for` 循环其实更简单，它们主要是用来看懂调用栈。真正需要递归的，是**不知道要深入几层、而且每层还有多条岔路**的问题，没法提前写死嵌套几层 `for` 循环。
 
-比如 `Tideman` 里判断从 `start` 出发，沿着已锁定的边 `locked` 能不能走到 `target`：
+做 `Tideman` 时，需要判断从 `start` 出发，沿着已锁定的边 `locked` 能不能走到 `target`：
 
 ```c
 bool has_path(int start, int target)
@@ -165,4 +167,6 @@ bool has_path(int start, int target)
 - `B` 找到边 `B → C`，调用 `has_path(C, C)`，满足 `start == target` 返回 `true`
 - `B` 收到 `true` 立刻向上返回 `true`，`A` 收到 `true` 也立刻返回 `true`，整次搜索结束
 
-不需要自己手写栈或维护多层循环，只管把当前这一步的岔路和出口写对，剩下的回溯工作交给调用栈自己接力就行。
+写这段时有两个地方值得留意：一是循环里不能直接写成 `return has_path(i, target);`，不然第一条死胡同返回 `false` 就会提前结束，后面的岔路根本没机会走；二是这里没写 `visited` 数组也不会死循环，因为 `Tideman` 每次锁边前都先判环，当前 `locked` 图一定没有环（有向无环图，DAG），如果换到可能含环的一般图里，就得额外记录走过的节点。
+
+把当前这一步的岔路和出口写对，剩下的回溯交给调用栈自己接力就行。
