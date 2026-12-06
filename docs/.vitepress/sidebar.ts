@@ -35,14 +35,14 @@ export const sidebar: DefaultTheme.SidebarMulti = {
         { text: '怎么用 GDB 和 LLDB 调试', link: '/cs50x/gdb' },
         { text: '怎么理解递归', link: '/cs50x/recursion' },
         { text: '怎么理解指针', link: '/cs50x/pointers' },
-        { text: '写 C 时的几个细节', link: '/cs50x/tips' },
+        { text: '写 C 容易踩的坑', link: '/cs50x/tips' },
       ],
     },
     {
       text: 'SQL 与 Web',
       items: [
-        { text: '写 SQL 时的索引与几个坑', link: '/cs50x/sql' },
-        { text: '一次表单提交背后发生了什么', link: '/cs50x/web' },
+        { text: 'SQL 查询与索引', link: '/cs50x/sql' },
+        { text: 'Web 表单是怎么工作的', link: '/cs50x/web' },
       ],
     },
   ],
@@ -56,6 +56,15 @@ export const sidebar: DefaultTheme.SidebarMulti = {
     {
       text: 'CS50P',
       items: [{ text: '索引', link: '/cs50p/' }],
+    },
+    {
+      text: 'Python',
+      items: [
+        { text: '写好 Python 脚本', link: '/cs50p/scripts' },
+        { text: '用 pytest 写测试', link: '/cs50p/testing' },
+        { text: '正则表达式', link: '/cs50p/regex' },
+        { text: 'Python 的类与属性', link: '/cs50p/oop' },
+      ],
     },
   ],
   '/cs50-2d/': [

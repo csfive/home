@@ -18,10 +18,10 @@
 
 [怎么理解指针](/cs50x/pointers '地址传递、类型步长、栈与堆分区，以及动态内存报错')
 
-[写 C 时的几个细节](/cs50x/tips '小数精度、整数截断、二进制文件读写和哈希乘 31')
+[写 C 容易踩的坑](/cs50x/tips '小数精度、整数截断、二进制文件读写和哈希乘 31')
 
 ## SQL 与 Web
 
-[写 SQL 时的索引与几个坑](/cs50x/sql '从 movies.db 实测看子查询、同名去重与 NULL 逻辑')
+[SQL 查询与索引](/cs50x/sql '从 movies.db 实测看无索引扫描、同名去重与 NULL 逻辑')
 
-[一次表单提交背后发生了什么](/cs50x/web 'GET/POST、PRG 重定向、Session 与写库一致性')
+[Web 表单是怎么工作的](/cs50x/web 'GET/POST、PRG 重定向、Session 与两步写库一致性')
