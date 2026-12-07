@@ -26,4 +26,4 @@ bun run check    # format:check + build（改完必须通过）
 
 - **CS50x**：跳过 Week 0，Week 1–10 已完结，Final Project 暂搁（`origin/main` `7c684a4`）。
 - **CS50P**：Week 0–8 已完结，Final Project 暂搁（`origin/main` `5bb2973`）。
-- **csfive-home**：`CS50x`（本地工作流、C、SQL 与 Web）与 `CS50P`（Python 脚本、测试、正则与类）核心笔记已沉淀完成。
+- **csfive-home**：`CS50x`（环境、Makefile、调试、递归、指针，5 篇）与 `CS50P`（正则，1 篇）速成笔记已沉淀完成。

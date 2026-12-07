@@ -4,24 +4,14 @@
 
 ## 本地工作流
 
-[怎么搭建本地运行环境](/cs50x/setup 'macOS 配齐 C、Python、SQL、Flask 与离线评测')
+[搭建本地运行环境](/cs50x/setup 'macOS 配齐 C、Python、SQL、Flask 与离线评测')
 
-[怎么写 Makefile](/cs50x/makefile '用根目录一份脚本串起五种题型的运行、检查与提交')
+[怎么写 Makefile](/cs50x/makefile '从 cs50.dev 隐式规则到根目录统一 Makefile')
 
 ## C
 
-[C 语言是怎么运行的](/cs50x/c '源码变成可执行文件经历的预处理、编译、汇编与链接')
+[怎么调试 C 代码](/cs50x/gdb 'GDB 与 LLDB 速成：编译参数、打断点、单步与查变量')
 
-[怎么用 GDB 和 LLDB 调试](/cs50x/gdb '断点、单步、调用栈和条件断点，对照两种命令行调试器')
+[怎么理解递归](/cs50x/recursion '调用栈、画金字塔、返回值与 Tideman 判环')
 
-[怎么理解递归](/cs50x/recursion '借助调用栈看懂函数自调用、逐层返回与分支搜索')
-
-[怎么理解指针](/cs50x/pointers '地址传递、类型步长、栈与堆分区，以及动态内存报错')
-
-[写 C 容易踩的坑](/cs50x/tips '小数精度、整数截断、二进制文件读写和哈希乘 31')
-
-## SQL 与 Web
-
-[SQL 查询与索引](/cs50x/sql '从 movies.db 实测看无索引扫描、同名去重与 NULL 逻辑')
-
-[Web 表单是怎么工作的](/cs50x/web 'GET/POST、PRG 重定向、Session 与两步写库一致性')
+[怎么理解指针](/cs50x/pointers '把 int* 当成一种类型来理解：地址、解引用、传地址与空指针')

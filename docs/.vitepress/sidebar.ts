@@ -24,25 +24,16 @@ export const sidebar: DefaultTheme.SidebarMulti = {
     {
       text: '本地工作流',
       items: [
-        { text: '怎么搭建本地运行环境', link: '/cs50x/setup' },
+        { text: '搭建本地运行环境', link: '/cs50x/setup' },
         { text: '怎么写 Makefile', link: '/cs50x/makefile' },
       ],
     },
     {
       text: 'C',
       items: [
-        { text: 'C 语言是怎么运行的', link: '/cs50x/c' },
-        { text: '怎么用 GDB 和 LLDB 调试', link: '/cs50x/gdb' },
+        { text: '怎么调试 C 代码', link: '/cs50x/gdb' },
         { text: '怎么理解递归', link: '/cs50x/recursion' },
         { text: '怎么理解指针', link: '/cs50x/pointers' },
-        { text: '写 C 容易踩的坑', link: '/cs50x/tips' },
-      ],
-    },
-    {
-      text: 'SQL 与 Web',
-      items: [
-        { text: 'SQL 查询与索引', link: '/cs50x/sql' },
-        { text: 'Web 表单是怎么工作的', link: '/cs50x/web' },
       ],
     },
   ],
@@ -59,12 +50,7 @@ export const sidebar: DefaultTheme.SidebarMulti = {
     },
     {
       text: 'Python',
-      items: [
-        { text: '写好 Python 脚本', link: '/cs50p/scripts' },
-        { text: '用 pytest 写测试', link: '/cs50p/testing' },
-        { text: '正则表达式', link: '/cs50p/regex' },
-        { text: 'Python 的类与属性', link: '/cs50p/oop' },
-      ],
+      items: [{ text: '正则表达式', link: '/cs50p/regex' }],
     },
   ],
   '/cs50-2d/': [
