@@ -20,6 +20,9 @@ jobs:
       - name: Install dependencies
         run: bun install --frozen-lockfile
 
+      - name: Check docs sync
+        run: bun run check:docs
+
       - name: Check formatting
         run: bun run format:check
 

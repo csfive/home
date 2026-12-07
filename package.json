@@ -22,7 +22,8 @@
     "preview": "vitepress preview docs",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "check": "bun run format:check && bun run build"
+    "check:docs": "bun scripts/check-docs.ts",
+    "check": "bun run check:docs && bun run format:check && bun run build"
   },
   "type": "module"
 }
