@@ -6,6 +6,7 @@
     "@tailwindcss/vite": "^4.3.5",
     "@types/markdown-it": "^14.2.0",
     "@types/node": "^26.6.11",
+    "cf": "^1.0.0-rc.9",
     "markdown-it-mathjax3": "^4.3.2",
     "pele": "^1.13.0",
     "prettier": "^3.10.1",

@@ -4,3 +4,9 @@ publish = "docs/.vitepress/dist"
 
 [build.environment]
 NODE_VERSION = "22"
+
+[[redirects]]
+from = "https://csfive.netlify.app/*"
+to = "https://csfive.org/:splat"
+status = 301
+force = true

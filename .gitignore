@@ -24,5 +24,6 @@ pnpm-debug.log*
 # editor tooling
 .openchamber/
 
-# Local Netlify folder
+# Local Netlify & Cloudflare folders
 .netlify
+.cloudflare/

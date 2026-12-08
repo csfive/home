@@ -57,7 +57,7 @@ export default defineConfig({
   ],
 
   sitemap: {
-    hostname: 'https://csfive.netlify.app',
+    hostname: 'https://csfive.org',
   },
 
   markdown: {
