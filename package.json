@@ -9,12 +9,12 @@
     "cf": "^1.0.0-rc.9",
     "markdown-it-mathjax3": "^4.3.2",
     "pele": "^1.13.0",
-    "prettier": "^3.10.1",
+    "prettier": "^3.10.2",
     "tailwindcss": "^4.3.5",
     "vitepress": "^2.0.0-alpha.21",
     "vitepress-plugin-group-icons": "^1.8.2"
   },
-  "packageManager": "bun@1.4.3",
+  "packageManager": "bun@1.4.5",
   "prettier": "@mancuoj/prettier-config",
   "scripts": {
     "dev": "vitepress dev docs",
