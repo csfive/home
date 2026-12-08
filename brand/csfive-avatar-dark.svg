@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="csfive Avatar (dark)">
+  <rect width="64" height="64" fill="#0C0C0C"/>
+  <g transform="translate(7.04 6.5) scale(0.78)">
+    <path fill="#F5F5F3" d="M26 8A30 30 0 0 1 56 38H26ZM21 16V38H8Z"/>
+    <path fill="#F5F5F3" d="M8 44H56L46 56H18Z"/>
+  </g>
+</svg>

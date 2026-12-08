@@ -127,7 +127,7 @@ function toggleTheme() {
         >
           <img
             v-if="theme.logo"
-            :src="withBase(String(theme.logo))"
+            :src="withBase(isDark ? '/favicon-dark.svg' : '/favicon-light.svg')"
             alt=""
             class="size-5 shrink-0"
           />
